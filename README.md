@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Community-Controlled Mental Health Data Toolkit
 
-## Getting Started
+**An open-source initiative exploring how communities can understand, influence and exercise control over the collection, access, sharing and use of mental-health data, including its use in artificial intelligence.**
 
-First, run the development server:
+## About the Project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Mental-health information can be valuable for research, public health and the development of AI systems. However, the people and communities whose information is involved should not be left out of decisions about how that information is collected, accessed, shared or used.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The Community-Controlled Mental Health Data Toolkit aims to address this challenge by developing an open-source platform and practical governance resources that support transparency, meaningful participation, informed choices and accountability.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The initial focus is on data governance and community oversight, not on providing clinical mental-health services or replacing electronic medical record systems.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Vision
 
-## Learn More
+A future in which communities have meaningful opportunities to understand, influence and govern how mental-health information about them is used.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Objectives
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Make data-use purposes and processes easier for communities to understand.
+- Support clear, purpose-specific consent choices and records.
+- Provide processes for submitting and reviewing data-use and access requests.
+- Help community representatives participate in governance decisions.
+- Maintain transparent records of governance decisions and relevant activities.
+- Improve awareness of privacy, data rights and responsible AI use.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Proposed Features
 
-## Deploy on Vercel
+The initial development plan includes:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Data-use transparency:** Accessible explanations of why information is collected and how it may be used.
+2. **Consent management:** Records of purpose-specific choices and requests to withdraw consent.
+3. **Data-use proposals:** A process for researchers and other requesters to submit proposed uses for review.
+4. **Access governance:** Workflows for reviewing and recording requests to access data.
+5. **Community oversight:** Governance roles, decision records and review processes.
+6. **Accountability records:** Audit trails and transparency reporting.
+7. **Learning resources:** Practical guidance on mental-health data governance, privacy and responsible AI.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+These are proposed capabilities. They are not yet represented as completed or operational features.
+
+## Guiding Principles
+
+- **Community participation:** Communities should have a meaningful role in decisions affecting their information.
+- **Informed choice:** Information and choices should be understandable and specific to the intended purpose.
+- **Privacy by design:** Privacy and security should inform technical and governance decisions from the beginning.
+- **Accountability:** Data-use decisions and relevant actions should be documented and reviewable.
+- **Transparency:** People should be able to understand how governance decisions are made.
+- **Accessibility:** Resources and workflows should be designed to be usable by different audiences.
+- **Do no harm:** The project should avoid creating additional risks for individuals or communities.
+
+## Intended Users
+
+The proposed platform may support:
+
+- Community members and participants.
+- Community representatives and governance groups.
+- Community-based organisations.
+- Researchers and data-use requesters.
+- Platform administrators with appropriately limited responsibilities.
+
+Access to sensitive information should be restricted according to clearly defined roles and permissions.
+
+## Technology
+
+The initial development stack includes:
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase (planned for database and authentication services)
+
+The architecture and technology choices will evolve as requirements, privacy considerations and governance needs are validated.
+
+## Development Status
+
+**Current stage: Early development**
+
+The project repository has been created and the initial Next.js application has been set up. The production build currently passes.
+
+The next stages will include:
+
+- Establishing the application structure and core user journeys.
+- Developing the initial governance workflows.
+- Designing the database and role-based access controls.
+- Creating practical governance documentation.
+- Testing with synthetic data.
+- Seeking appropriate community, organisational, ethical and technical input before any real-world deployment.
+
+No real participant mental-health data is being collected through this development project at this stage.
+
+## Privacy, Safety and Responsible Development
+
+This project concerns sensitive information. Development will prioritise data minimisation, secure access controls, transparency and responsible handling of consent and withdrawal requests.
+
+Consent withdrawal will require appropriate review and follow-up; it cannot automatically reverse data uses that have already lawfully taken place.
+
+Synthetic data will be used during development. Any future use involving real participant information will require appropriate community engagement, legal and ethical review, informed consent and suitable security safeguards.
+
+## Open Source
+
+This project is being developed in the open to encourage learning, transparency and collaboration.
+
+Contributions, thoughtful feedback and discussions about community-centred data governance are welcome.
+
+## Project Status and Collaboration
+
+This is an independent project under development. Its proposed direction and requirements will need to be validated through appropriate engagement with communities and relevant organisations.
+
+**Repository:** https://github.com/Jwoji/community-mental-health-toolkit
