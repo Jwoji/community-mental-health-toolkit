@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   Activity,
@@ -28,77 +29,21 @@ import {
 } from "lucide-react";
 
 const navigation = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Data-use requests", icon: FileText },
-  { label: "Consent & permissions", icon: FileCheck2 },
-  { label: "Community governance", icon: Handshake },
-  { label: "Access reviews", icon: ClipboardCheck },
-  { label: "Activity & audit", icon: Activity },
-  { label: "Transparency reports", icon: FolderOpen },
-  { label: "Learning resources", icon: BookOpen },
+  { label: "Overview", icon: LayoutDashboard, active: true, href: null },
+  { label: "Data-use requests", icon: FileText, href: "/dashboard/requests" },
+  { label: "Consent & permissions", icon: FileCheck2, href: null },
+  { label: "Community governance", icon: Handshake, href: null },
+  { label: "Access reviews", icon: ClipboardCheck, href: null },
+  { label: "Activity & audit", icon: Activity, href: null },
+  { label: "Transparency reports", icon: FolderOpen, href: null },
+  { label: "Learning resources", icon: BookOpen, href: null },
 ];
 
-const activity = [
-  {
-    title: "New data-use proposal submitted",
-    detail: "Community mental health research · Demo record",
-    time: "Today, 10:42 AM",
-    icon: FileText,
-    color: "bg-blue-50 text-blue-700",
-  },
-  {
-    title: "Community review completed",
-    detail: "Data access review · Demo record",
-    time: "Today, 9:15 AM",
-    icon: Users,
-    color: "bg-emerald-50 text-emerald-700",
-  },
-  {
-    title: "Consent withdrawal request recorded",
-    detail: "Permission record · Demo record",
-    time: "Yesterday, 3:30 PM",
-    icon: ShieldCheck,
-    color: "bg-amber-50 text-amber-700",
-  },
-  {
-    title: "Governance decision documented",
-    detail: "Community review panel · Demo record",
-    time: "Yesterday, 11:08 AM",
-    icon: Check,
-    color: "bg-violet-50 text-violet-700",
-  },
-];
+const activity: { title: string; detail: string; time: string; icon: React.ElementType; color: string }[] = [];
 
-const attentionItems = [
-  {
-    title: "Data-use proposal awaiting review",
-    description: "A proposal needs community consideration.",
-    tag: "Needs review",
-    color: "bg-amber-50 text-amber-800",
-  },
-  {
-    title: "Access request awaiting decision",
-    description: "An access request is pending approval.",
-    tag: "Pending",
-    color: "bg-blue-50 text-blue-800",
-  },
-  {
-    title: "Governance record needs completion",
-    description: "A demonstration record has missing details.",
-    tag: "Incomplete",
-    color: "bg-rose-50 text-rose-800",
-  },
-];
+const attentionItems: { title: string; description: string; tag: string; color: string }[] = [];
 
-const chartData = [
-  { day: "Mon", requests: 3, reviews: 2 },
-  { day: "Tue", requests: 5, reviews: 3 },
-  { day: "Wed", requests: 4, reviews: 3 },
-  { day: "Thu", requests: 7, reviews: 4 },
-  { day: "Fri", requests: 5, reviews: 4 },
-  { day: "Sat", requests: 8, reviews: 5 },
-  { day: "Sun", requests: 6, reviews: 4 },
-];
+const chartData: { day: string; requests: number; reviews: number }[] = [];
 
 function Sidebar({
   open,
@@ -166,18 +111,36 @@ function Sidebar({
             Governance
           </p>
           <nav className="space-y-1">
-            {navigation.map((item) => {
+                        {navigation.map((item) => {
               const Icon = item.icon;
+              const className = `flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${
+                item.active
+                  ? "bg-[#EAF3EF] text-[#175B52]"
+                  : item.href
+                    ? "text-slate-600 hover:bg-slate-50 hover:text-[#175B52]"
+                    : "cursor-not-allowed text-slate-500"
+              }`;
+
+              if (item.href) {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={onClose}
+                    className={className}
+                  >
+                    <Icon size={17} strokeWidth={1.8} />
+                    <span className="flex-1">{item.label}</span>
+                  </Link>
+                );
+              }
+
               return (
                 <button
                   key={item.label}
                   disabled={!item.active}
                   onClick={onClose}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${
-                    item.active
-                      ? "bg-[#EAF3EF] text-[#175B52]"
-                      : "cursor-not-allowed text-slate-500"
-                  }`}
+                  className={className}
                   title={item.active ? "Current page" : "Planned for a future stage"}
                 >
                   <Icon size={17} strokeWidth={1.8} />
@@ -378,14 +341,10 @@ export default function Home() {
                 requested, accessed and governed.
               </p>
             </div>
-            <button
-              disabled
-              title="Creating requests will be introduced in a later development stage"
-              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#175B52] px-4 py-2.5 text-xs font-semibold text-white opacity-70 shadow-sm"
-            >
+            <Link href="/dashboard/requests" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#175B52] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#124A42]">
               <Plus size={16} />
               New data-use request
-            </button>
+            </Link>
           </div>
 
           <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200/80 bg-amber-50/80 px-4 py-3.5">
@@ -406,30 +365,30 @@ export default function Home() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <MetricCard
               title="Requests awaiting review"
-              value="08"
-              description="Fictional requests in the demo workspace"
+              value="0"
+              description="No requests awaiting review"
               icon={FileText}
               iconColor="bg-blue-50 text-blue-700"
             />
             <MetricCard
               title="Community decisions"
-              value="24"
-              description="Illustrative decisions documented"
+              value="0"
+              description="No community decisions recorded yet"
               icon={Handshake}
               iconColor="bg-emerald-50 text-emerald-700"
               trend="+3"
             />
             <MetricCard
               title="Consent records"
-              value="156"
-              description="Synthetic permission records"
+              value="0"
+              description="No consent records yet"
               icon={FileCheck2}
               iconColor="bg-violet-50 text-violet-700"
             />
             <MetricCard
               title="Access reviews pending"
-              value="05"
-              description="Illustrative reviews requiring attention"
+              value="0"
+              description="No access reviews pending"
               icon={ClipboardCheck}
               iconColor="bg-amber-50 text-amber-700"
             />
@@ -449,11 +408,16 @@ export default function Home() {
                   </p>
                 </div>
                 <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800">
-                  3 items
+                  {attentionItems.length} items
                 </span>
               </div>
 
               <div className="mt-5 space-y-4">
+                {attentionItems.length === 0 && (
+                  <p className="py-6 text-center text-xs text-slate-500">
+                    Nothing requires attention right now. Pending items will appear here.
+                  </p>
+                )}
                 {attentionItems.map((item) => (
                   <div key={item.title} className="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
                     <div className="flex items-start justify-between gap-3">
@@ -500,6 +464,11 @@ export default function Home() {
             </div>
 
             <div className="mt-5 divide-y divide-slate-100">
+              {activity.length === 0 && (
+                <p className="py-8 text-center text-xs text-slate-500">
+                  No governance activity recorded yet. New activity will appear here as the workspace is used.
+                </p>
+              )}
               {activity.map((item) => {
                 const Icon = item.icon;
                 return (
